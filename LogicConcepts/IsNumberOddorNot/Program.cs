@@ -1,31 +1,32 @@
-﻿var numberString = string.Empty;
+﻿
+using Shared;
+
+var response = string.Empty;
+
 do
 {
-    Console.WriteLine("Ingrese un numero entero o la palabra 'Salir' para salir: ");
-    numberString = Console.ReadLine();
-
-    if (numberString.ToLower() == "salir")
+    try
     {
-        break;
-    }
+        var number = ConsoleExtensions.GetInt("ingrese numero entero: ");
 
-    int NumberInt = 0;
-    if (int.TryParse(numberString, out NumberInt))
-    {
-        if (NumberInt % 2 == 0)
+        if (number % 2 == 0)
         {
-            Console.WriteLine($"El numero {NumberInt} es par");
+            Console.WriteLine($"El numero {number} es par");
         }
         else
         {
-            Console.WriteLine($"El numero {NumberInt} es impar");
+            Console.WriteLine($"El numero {number} es impar");
         }
+        
     }
-    else
+    catch (Exception ex)
     {
-        Console.WriteLine($"Lo que ingresaste: {numberString}, no es un numero entero.");
+        Console.WriteLine(ex.Message);
     }
 
-} while (numberString.ToLower() != "salir");
+    Console.Write("desea continuar? (S/N): ");
 
-Console.WriteLine("Game over");
+    response = Console.ReadLine()!.ToUpper();
+
+} while (response == "S");
+
